@@ -1,0 +1,26 @@
+# Plan 10: TỔNG HỢP KIẾN TRÚC CUỐI CÙNG & LỘ TRÌNH THỰC THI (THE FINAL BLUEPRINT)
+
+Tổng hợp 9 phiên bản cải tiến, đây là Bản thiết kế cuổi cùng (Blueprint) hoàn hảo nhất cho 5 yêu cầu T3 của Sếp:
+
+**A. Giao diện (The UI Overhaul - Yêu cầu 1 & 5)**
+- Xóa bỏ mã hex (#FFF, #000) trong Codebase. 
+- Thiết lập CSS Variables toàn cầu ở `index.css`: `--bg-body`, `--bg-card`, `--text-main`, `--text-muted`, `--border-color`.
+- Dark Mode sẽ dùng bảng màu "Midnight Slate" cực êm mắt, Light mode dùng "Soft Zinc". Đảm bảo 100% Component đồng bộ.
+
+**B. Core Pipeline Engine (Yêu cầu 2)**
+- Import `@dnd-kit`.
+- Mảng Pipeline Schema: Tách thành hệ thống Framework. Sếp có thể tự do [Thêm/Bớt/Kéo Thả] các Tasks con, và [Thêm/Xóa] Recommended Tools linh hoạt trong từng bước.
+- Lưu lại Layout này dưới 1 tên Framework chung để Create/Clone sang Projects khác.
+
+**C. The "Academic" Results Tab (Yêu cầu 3)**
+- Thay vì 1 Box Ghi chú nham nhở, Result sẽ được form hóa thành 4 chuẩn: Abstract, Methodology, Experiments, Conclusion.
+- Editor chỉ kích hoạt (lazy-load) khi bấm Edit từng phần. Dữ liệu siêu sạch.
+
+**D. The Semantic Timeline & RAG Lessons (Yêu cầu 4)**
+- Thêm trường `Title` bắt buộc hoặc tự gen từ nội dung.
+- Tạo Tool Chatbot `extract_lessons_learned` ở `tools.js`. Khi gọi AI "Rút ra bài học từ Project X", nó sẽ Vector Search -> Đọc list Context có Tên & Nội dung -> Suy nghĩ như 1 vị GS. Hướng dẫn lại cho bạn "What went wrong", "What went right".
+
+**E. Database Migration**
+- Cập nhật Data Type từ Logs, Projects (Tự dồn dữ liệu cũ để tránh gãy App).
+
+*Lộ trình kỹ thuật: Đưa tất cả blueprint này vào `implementation_plan.md` ở Phase 5. Và cập nhật `task.md`. Sau khi Sếp duyệt, bắt đầu tiến hành bốc tách Từng Task một!*

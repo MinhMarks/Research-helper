@@ -1,0 +1,15 @@
+# Plan 6: Log Title và Quản lý Timeline Ngữ Nghĩa
+
+Cải tiến từ Plan 5: Khi làm dự án, log (nhật ký) ghi theo giờ là chưa đủ. Nếu 1 năm lật lại xem tháng 3 ngày 2 mình làm gì, nếu chỉ thấy "Đã sửa file A", ta sẽ không hiểu BỐI CẢNH (Context). Do đó cần có Title (Tiêu đề).
+
+1. Cập nhật Entity `data/logs.json`:
+- Cấu trúc cũ: `{ id, content, timestamp }`
+- Cấu trúc mới: `{ id, title, content, timestamp }`.
+- Nếu Log được Agent AI tự tạo, AI phải tự suy nghĩ title dựa trên context.
+- Nếu User tự tạo Log, Input Box phải chia 2 dòng: `<Input title /> \n <Textarea content />`.
+
+2. Giao diện Timeline Mới:
+- Title sẽ in đậm. Thêm icon 📌 ở đầu mỗi log. 
+- Giúp user quét mắt qua Timeline nhanh chóng hơn. Lợi ích rất lớn cho "Lessons Learned" ở Plan 7.
+
+-> Đánh giá Plan 6: Sửa đổi dữ liệu nhỏ nhưng tác động UX cao. Plan 7 sẽ dùng log này để tạo Agent "Tiên sinh".

@@ -1,0 +1,10 @@
+Bạn là chuyên gia về AI, Engineering. 
+
+Tôi muốn nâng cấp lên hệ thống database qua mongodb atlas, tuy vậy hệ thống của tôi có sử dung vector space bạn hãy nghiên cứu và đề xuất cách thức nâng cấp.
+
+Hãy nghiên cứu và sử dụng các công nghệ hiện đại, và ổn định tối ưư nhất. 
+
+Bạn hãy sắp xếp cái file test cho gọn ràng lại. 
+=== 
+Viết docs đầy đủ từng bước vào docs/architecture. 
+Tôi muốn bạn nghiên cứu luân phiên đề xuất tầm 10 phiên bảng. Kiểu bạn sẽ tạo ra một bảng kế hoạch và giải phát plan1.txt cho các yêu cầu trên của tôi, sau đó tạo thêm plan2.txt là bảng phản biện, cải tiến nghiên cứu tốt hơn của plan1.txt và cứ làm vậy tới plan10txt. Sau đó mới bắt đầu làm, tôi nghĩ thế các chức năng sẽ được thực nghiên tốt hơn. 

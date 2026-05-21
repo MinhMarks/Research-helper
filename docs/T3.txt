@@ -1,0 +1,11 @@
+Thứ nhất, giao diện khi bật chế độ dark mode vẫn còn bị lỗi, vẫn còn nhiều ô giữ màu trắng, màu khi ở chế độ light mode.
+
+Thứ hai, tôi muốn nâng cấp phần pipeline. Phần core tasks subtask của các task lớn, tôi muốn có thể kéo để sắp xếp thứ tự trước sau. Phần recommended tools có thể điều chỉnh thêm bớt được luôn. Với hãy xem các điều chỉnh pipeline là một framework riêng có lưu tên riêng( mặc định sẽ là tên của project hiện tại), và khi tạo một project mới thì có thể sử dụng lại framework của projcet cũ. 
+
+Thứ ba, tôi muốn bạn nghiên cứu để phát triển phần result tiện dụng, thực tiễn hơn mục result hiện tại hơi phế. 
+
+Thứ 4, trong phần timeline, tôi muốn các log bắt buộc phải có tiêu đề. Và bạn hãy cập nhật thêm tool để tôi có thể nhờ Agent tổng hợp, tóm tắt, rút ra bài học dựa trên các log trong quá trình tôi làm dự án. Đây là một nguồn học hỏi cực lớn của tôi, trong quá trình phát triển khả năng nghiên cứu. 
+
+Thứ 5, tôi muốn các dải màu sắc, bảng màu của các chế độ light, dark phải được cải thiện, tối ưu hơn. Tôi muốn các màu sắc phải hợp lý hơn, dễ nhìn hơn. 
+
+Tôi muốn bạn nghiên cứu luân phiên đề xuất tầm 10 phiên bảng. Kiểu bạn sẽ tạo ra một bảng kế hoạch và giải phát plan1.txt cho 5 yêu cầu trên của tôi, sau đó tạo thêm plan2.txt là bảng cải tiến nghiên cứu tốt hơn của plan1.txt và cứ làm vậy tới plan10txt. Sau đó mới bắt đầu làm, tôi nghĩ thế các chức năng sẽ được thực nghiên tốt hơn. 

@@ -1,0 +1,15 @@
+# Plan 4: Khái niệm "Framework" cho Pipeline
+
+Cải tiến từ Plan 3: Drag & Drop là công cụ, Pipeline Framework là thiết kế cấu trúc dài hạn.
+
+1. Khái niệm Framework:
+- Framework là một bộ "Cấu trúc Schema" của Pipeline, quy định tên các Bước lớn (Stage), các tiểu tiến trình (Tasks), và công cụ gợi ý (Tools).
+- Ví dụ User có thể tự định nghĩa 1 Framework riêng có tên: `AI Research 101` hoặc `Thesis Writing Flow`. 
+- Nếu project dùng framework chưa có tên, tên framework auto đặt là `[Project Name] Default`.
+
+2. Triển khai Kỹ thuật:
+- Tạo một entity mới ở DB: `data/frameworks.json`.
+- Giao diện Pipeline sẽ có Header: `<Header> Current Framework: [Name] | [Save as New Framework] | [Load Framework] </Header>`.
+- Chỉnh sửa `server.js` thêm các API `GET /api/frameworks`, `POST /api/frameworks` (lấy logic từ hàm create storage cũ).
+
+-> Đánh giá Plan 4: Pipeline đã thực sự linh hoạt. Nhưng Result tab vẫn còn rất thô sơ, chỉ có đúng một đoạn Markdown. Khắc phục ở Plan 5.

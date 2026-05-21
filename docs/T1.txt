@@ -1,0 +1,2 @@
+Tôi muốn bạn nghiên cứu môt hệ thống cơ sở dữ liệu tối ưu, hiện đại, chuyên nghiệp hơn. Hiện tại bất cứ khi nào tôi gọi AI tóm tắt một cái project, nó phải lục nguyên cả database( file json gì đấy để quăng ngược lại lên cho AI xử lý ). 
+

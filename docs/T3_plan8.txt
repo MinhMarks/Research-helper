@@ -1,0 +1,14 @@
+# Plan 8: Xử lý Tác động Hệ thống (Backend & Migration)
+
+Cải tiến từ Plan 7: Với việc thêm field `title` cho Logs, thêm list `frameworks.json` cho Pipeline, và tách Result thành 4 mảng thay vì 1 Markdown text như cũ. Hệ thống cần "Data Migration" (Dịch chuyển dữ liệu) để tương thích ngược.
+
+1. Script Migration tự động:
+- `server.js` khi boot (chạy `migrateDb` function đang có): 
+  - Quét qua `data/logs.json`. Những log nào ko có `title`, tự fill `title = "Log entry"` hoặc cắt 30 ký tự đầu của content làm title.
+  - Quét qua `data/projects.json`. `results` field (chứa 1 string markdown) sẽ được parse thành `{ abstract: "", methodology: "", experiments: "", conclusion: "" }`. Dồn string cũ vào mục phù hợp nhất (ví dụ Abstract).
+  - Tách mảng "steps" (pipeline cố định) ở `projects.json` ra, lưu thành ID Framework Default nằm trong data/frameworks.json. Field pipeline trong `projects` giờ chỉ chứa mảng các ID tham chiếu tới data/frameworks.
+
+2. Củng cố API Backup:
+- Backup tool: Giờ đây sẽ compress gồm cả `frameworks.json` và cập nhật lại backup/restore endpoints.
+
+-> Đánh giá Plan 8: Hệ thống dữ liệu đã kiên cố để đón các module UI mới. Sẵn sàng qua Plan 9 để đánh giá UI Edge Cases.

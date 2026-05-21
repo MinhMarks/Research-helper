@@ -1,0 +1,5 @@
+Tôi muốn bạn thiết kế lại một hệ thống database chuyên nghiệp, ổn định, và ít gặp lỗi hơn. 
+
+Tôi muốn bạn phục hồi lại hoàn toàn tính năng note nhật kí trong từng project của hệ thống cũ( chức năng thêm bớt metric, chỉnh sửa, template note, ... )
+
+Hiện khi tôi bấm vào các project hay gì đó thì nó chỉ hiện đúng 1 cái đường dẫn http://localhost:3001/. Điều này có tự nhiên và phổ biến ở các hệ thống trên thế giới hay không? Hay nó có vấn đề gì không? Hãy xem xét lại và đề xuất cho tôi một giải pháp tốt hơn. 

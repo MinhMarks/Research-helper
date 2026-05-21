@@ -1,0 +1,35 @@
+# Plan 3: Khung Dữ liệu cho Pipeline Drag & Drop
+
+Cải tiến từ Plan 2: Hệ thống kéo thả cần cấu trúc mảng linh hoạt.
+
+1. Kiến trúc Kéo - Thả (Drag and Drop):
+- Thư viện chốt: `@dnd-kit/core` và `@dnd-kit/sortable` (Hiện đại, nhẹ, hỗ trợ React tốt nhất hiện nay).
+- Trong `ProjectPipeline.jsx`, ta sẽ biến danh sách các `subtasks` thành một mảng có thể sort được (Sortable Context).
+
+2. Cấu trúc Data của Pipeline Update:
+Từ:
+```json
+"steps": [
+  {
+    "id": 1, 
+    "name": "Literature Review",
+    "tasks": [{ "name": "Task 1", "done": false }]
+  }
+]
+```
+Thành:
+```json
+"steps": [
+  {
+    "id": "step_1",
+    "name": "Literature Review",
+    "tasks": [
+       { "id": "t_001", "name": "Task 1", "done": false }
+    ],
+    "recommendedTools": [ "Google Scholar", "Connected Papers" ]
+  }
+]
+```
+- Các sub-tasks và recommendedTools đều phải có ID độc nhất (uuid) để dnd-kit tính toán thứ tự trước/sau. Tích hợp UI để add new tool/task thay vì dùng data fixed.
+
+-> Đánh giá Plan 3: Drag drop cho subtask và tool trong project đã ổn. Nhưng làm sao để Tái sử dụng (Framework Reuse) khi tạo project mới? Khắc phục ở Plan 4.

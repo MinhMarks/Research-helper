@@ -1,0 +1,26 @@
+# Database Optimization for AI (RAG) - Iteration 1
+
+## Mục tiêu:
+Chuyển đổi hệ thống lưu trữ JSON phẳng hiện tại sang kiến trúc cơ sở dữ liệu véc-tơ (Vector Database) kết hợp RAG (Retrieval-Augmented Generation) để tối ưu hóa context cho AI Chatbot.
+
+## Đề xuất Iteration 1: Kiến trúc Lõi RAG Cơ bản
+
+### 1. Công nghệ Vector Database Đề xuất:
+Sử dụng **ChromaDB** (hoặc client `chromadb` npm package).
+- **Lý do**: Đây là một vector database mã nguồn mở, hỗ trợ chạy hoàn toàn offline (cục bộ) dưới dạng in-memory hoặc lưu trữ file trực tiếp. Rất phù hợp với kiến trúc "Local Desktop App" của CS ResearchOS. Không yêu cầu cài đặt Docker hay server ngoài phức tạp.
+
+### 2. Mô hình Nhúng (Embedding Model) Đề xuất:
+Sử dụng **Google Generative AI Embeddings** (`text-embedding-004`).
+- **Lý do**: Chúng ta đang dùng sẵn API của Gemini cho Chatbot. Việc tận dụng chính API Key này để gọi model chuyển đổi văn bản sang Vector sẽ giúp hệ sinh thái đồng nhất, không cần cài thêm API hay mô hình Local phức tạp (như Ollama/HuggingFace) cồng kềnh trong giai đoạn đầu.
+
+### 3. Quy trình RAG (Retrieval-Augmented Generation):
+1. **Lưu trữ (Ingestion)**: Mỗi khi người dùng tạo/sửa một Log hoặc tạo Project, hệ thống (Node.js backend) sẽ đồng thời gửi text đó cho Gemini Embedding Model để lấy véc-tơ (Vector 768 chiều), sau đó lưu vào ChromaDB kèm siêu dữ liệu (metadata như `projectId`, `timestamp`).
+2. **Truy vấn (Retrieval)**: Khi user hỏi Chatbot "Dự án NFST-OC có gì?", Chatbot sẽ gọi tool `search_knowledge_base`. Backend sẽ biến câu hỏi thành véc-tơ, tìm 5-10 đoạn logs liên quan nhất trong ChromaDB bằng thuật toán tương đồng Cosine (Cosine Similarity).
+3. **Sinh nội dung (Generation)**: Backend nối 5 đoạn logs ngắn này lại thành Context, ném cho Gemini Chat model để nó tự tổng hợp ra câu trả lời cuối cùng.
+
+### Điểm yếu của Iteration 1 cần khắc phục ở Iteration 2:
+- Nếu dùng ChromaDB bản Node.js hiện tại có thể gặp khó khăn về tương thích kiến trúc hệ điều hành (Native bindings).
+- Việc dùng API của Google để sinh Embedding mỗi khi gõ Log có thể gây trễ (latency) khi lưu dữ liệu hoặc tốn API quota.
+
+---
+**Hành động tiếp theo**: Phân tích điểm yếu của Iteration 1 để đề xuất Iteration 2 (Tối ưu Local Embeddings hoặc chọn Database thuần JS).

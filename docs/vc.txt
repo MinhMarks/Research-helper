@@ -1,0 +1,63 @@
+TRAN LE MINH NHAT 
+TPHCM | 0382195854 | minhnhat21012005@gmail.com| Github : Minhmarks | LinkedIn | Youtube | Facebook
+
+EDUCATION
+	Bachelor of Computer Science	 Expected Graduation: January 2027
+	University of Information Technology – UIT-VNUHCM 
+GPA: 8.6/10
+Awards and Honors: Student in Honor Program List 
+Awards and Achievements 
+IELTS 6.5
+Gold Medal – Vietnam National Collegiate Programming Contest (VNCPC) 2023. Division: Professional Informatics 
+Two-time Bronze Medalist, The 2025-2026 ICPC Vietnam National Programming Contest
+Two-time Fourth Prize– Vietnam National Olympiad in Informatics (2021-2022 & 2022-2023)
+Top 4 Advanced Information System Contest 2025 - UIT  
+Top 2 UIT Collegiate Programming Contest 2022 
+Specialist title on Codeforces - the largest competitive programming website, with 150k+ active users.
+
+SKILLS
+
+Programming Language: Python(strong), C/C++, SQL, JavaScript, TypeScript
+Libraries & Framework: PyTorch, TensorFlow, ONNX, Pandas, NumPy
+Web development: NodeJS, ReactJS
+Mathematical Foundation: Strong command of Probability & Statistics
+Infrastructure & Tools: Git, Docker, Vercel, MongoDB, Supabase
+Languages: Fluent in Vietnamese and English 
+Project management: Scrum
+
+
+EXPERIENCE 
+ACP CENTER - Tutor	May 2025-Present
+Designed and delivered customized lesson plans and competitive-programming materials for primary school students (grade 4–5) and coached grade-11/12 students preparing for Provincial and National Informatics Olympiad teams. 
+Designed and led bonus gamified review sessions and peer-discussion workshops, boosting community group participation and increasing average weekly practice submission rates.
+IEC RESEARCH GROUP - UIT	December 2024-Present
+     Research Assistant           					     Advisor: Assoc. Prof. Lê Kim Hùng, Ph.D
+Conducted research on One-Class Novelty Detection (OCND) and anomaly detection for IoT data under Prof. Le Kim Hung.
+Developed VPROT (Visual Place Recognition with Optimal Transport), incorporating cross-image attention for improved feature extraction across image pairs.	
+
+PROJECTS
+Autonomous AI Research Assistant (Research Helper) - Personal Project	 May 2026 - Present
+Designed and developed a full-stack AI assistant to streamline the academic research lifecycle, automating tasks like literature review and knowledge synthesis by integrating Large Language Models (LLMs) with the Model Context Protocol (MCP) for dynamic tool execution.
+Addressed the challenge of navigating dense, complex information domains by architecting hybrid RAG and GraphRAG pipelines (Python, PyTorch, LangChain/LangGraph, MongoDB) to structure and query unstructured research documents with high semantic accuracy.
+Engineered an Agent-to-Agent (A2A) orchestration system to break down and autonomously resolve multi-step research queries, delivering an end-to-end product (React/Node.js to Python) that bridges complex agentic AI logic with an intuitive user experience.
+Visual Place Recognition -  Core Developer  	 March 2025- Present  
+Designed and trained an advanced VPR model to serve high-accuracy image-based geolocation search, combining DINOv2, Optimal Transport (Sinkhorn), and Multi-View Self-Attention (CrossImageEncoder), pushing accuracy on the challenging Mapillary SLS dataset to 90.81% (Recall@1).
+Architected a scalable, full-stack Machine Learning system with a Microservices approach: a FastAPI backend, Triton Inference Server hosted on Hugging Face Spaces, and a Zilliz (Milvus) vector database for sub-50ms similarity search.
+Deployed the end-to-end AI inference pipeline using Docker and Kubernetes on Google Cloud Shell, ensuring scalable container orchestration and reproducible service architecture.
+Quantitative Trading Strategy Backtesting Framework  -  Personal project 	  January 2026
+Architected an end-to-end Machine Learning backtesting engine for ETH/USDT, processing 7+ years of high-frequency OHLCV data to simulate realistic trading environments.
+Engineered 27+ technical features (RSI, MACD, Bollinger Bands, Volatility) to train predictive models, achieving a raw 22.9% Annual Return (vs. 7.9% Buy & Hold) in a frictionless simulation. 
+Conducted rigorous Transaction Cost Analysis (TCA) incorporating slippage and fees, identifying critical profitability thresholds where net performance adjusted to -0.7%, highlighting the impact of market friction on high-frequency strategies.
+Traffic Light Control using Deep Reinforcement Learning -  Team Leader 	  March 2025 - June 2025
+Designed and implemented from scratch a Deep Reinforcement Learning agent (DQN & Double DQN) to dynamically control traffic lights, integrated with SUMO (Simulation of Urban Mobility) for realistic multi-intersection traffic simulation.
+Built the complete training environment, custom reward functions, and state representation (queue length, waiting time, phase duration), achieving 10% reduction in average vehicle waiting time compared to fixed-time. 
+Received 9.2/10 final score from course instructor, praised for clean code architecture, thorough ablation studies, and real-world applicability of the solution. 
+EXTRACURRICULAR ACTIVITIES  
+Blood Donation Volunteer - Volunteer	Jan 2024-Present
+Volunteering: Participated in voluntary blood donation 5 times over the past 2 years, contributing to community health and demonstrating a strong commitment to civic responsibility.
+Long-distance Running & Charity Runs 	2024-Present       					     
+Achieved 3rd Prize in the 1-month accumulated running challenge organized by the UIT Book Club.
+Volunteering: Participated in 25km charity runs dedicated to raising funds and supporting orphans and underprivileged children from shelters across Ho Chi Minh City.	
+
+
+

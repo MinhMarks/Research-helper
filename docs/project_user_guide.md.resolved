@@ -1,0 +1,149 @@
+# Tài Liệu Hướng Dẫn: Chi Tiết Thành Phần Dự Án Định Hướng Nghiên Cứu (CS ResearchOS)
+
+Hệ thống **CS ResearchOS** được thiết kế dựa trên quy trình nghiên cứu Khoa học Máy tính (Computer Science) thực tế từ các lab hàng đầu. Dưới đây là giải thích chi tiết về cấu trúc và các tính năng bên trong một **Project (Dự án)**.
+
+---
+
+## 1. Project Metadata (Thông tin cốt lõi ban đầu)
+Khi tạo mới hoặc mở một dự án, phần Header bên trên đóng vai trò như "Hồ sơ bài báo tương lai" của bạn.
+- **Project Title & Description**: Chủ đề và mô tả tổng quan nhất về mục tiêu nghiên cứu.
+- **Stage Badge**: Hiển thị giai đoạn hiện tại (VD: *Literature Review*, *Evaluation*) để dễ dàng theo dõi tiến độ tổng thể.
+- **Target Venue (Thông tin Hội nghị/Tạp chí)**: Nơi bạn dự định nộp bài (VD: *CVPR 2026*, *NeurIPS*).
+- **Deadline**: Hạn chót submit bài, giúp bạn căn chỉnh thời gian làm thực nghiệm.
+- **External Links**: 
+  - **Overleaf Link**: Truy cập nhanh vào bản thảo paper đang viết.
+  - **GitHub Repo**: Nơi chứa mã nguồn (code) của mô hình.
+- *Tính năng Edit Meta*: Cho phép nhà nghiên cứu thay đổi các thông tin này mọi lúc.
+
+---
+
+## 2. Tab 1: Objectives (Mục tiêu nghiên cứu)
+Đây là kim chỉ nam cho toàn bộ dự án. Nếu phần này không rõ ràng, thực nghiệm phía sau sẽ đi chệch hướng.
+- **Problem Statement (Phát biểu bài toán)**: Mô tả vấn đề mà bạn đang cố giải quyết, lý do tại sao nó quan trọng và "Gap" (khoảng trống) của các nghiên cứu trước đó.
+- **Research Questions - RQs (Câu hỏi nghiên cứu)**: Các câu hỏi cụ thể mà bài báo của bạn cần phải trả lời (VD: *Thuật toán X có làm giảm latency so với Y không?*).
+- **Hypotheses (Giả thuyết)**: Những dự đoán ban đầu trước khi làm thực nghiệm (VD: *H1: Việc thêm module Attention sẽ giúp tăng 5% độ chính xác cho dataset này*).
+- *Editable UI*: Giao diện thẻ được phân loại bằng các dải màu (Xanh dương, Tím, Xanh lá) rành mạch. Hỗ trợ Edit Mode để cập nhật lại giả thuyết khi hướng nghiên cứu thay đổi.
+
+---
+
+## 3. Tab 2: Research Steps (Khung Quy Trình 9 Bước - Pipeline)
+Tab này đóng vai trò như một bản thiết kế (blueprint) chi tiết dẫn đường cho toàn bộ dự án từ lúc bắt đầu cho đến lúc nộp bài, giúp nhà nghiên cứu không bị chệch hướng hay bỏ sót công đoạn quan trọng.
+
+Hệ thống số hóa quy trình chuẩn thành giao diện **Accordion** (danh sách thả xuống có thể mở rộng từng phần).
+
+### Cấu trúc của mỗi Giai đoạn (Stage):
+Khi bạn bấm mở một Stage, hệ thống sẽ bung ra các nội dung cực kỳ cụ thể:
+1. **Core Tasks (Checklist công việc cốt lõi):** Đây là các công việc bắt buộc phải làm để qua màn. Mỗi task có một ô vuông checkbox. Khi bạn click hoàn thành, thanh tiến độ tổng thể của giai đoạn đó sẽ tự cập nhật (VD: chuyển từ "Pending" sang "In-progress" và cuối cùng là "Completed").
+2. **Recommended Tools (Công cụ khuyên dùng):** Cung cấp sẵn danh sách tên các phần mềm/công cụ để hỗ trợ làm khâu đó nhanh nhất (VD: thay vì mò mẫm vẽ hình, tool sẽ gợi ý Draw.io hay Excalidraw).
+3. **Edit Mode (Chỉnh sửa cá nhân hóa):** Có một nút [Edit](file:///d:/UIT/Research/ResearchProcess/cs-research-management/src/pages/ProjectDetail.jsx#262-271) ở mỗi Stage. Do mỗi nhóm nghiên cứu có đặc thù riêng, người dùng có thể nhấp vào để tự thêm, sửa text, hoặc xóa các Task/Tools sao cho phù hợp nhất với bài toán thực tế của mình. Mọi thông tin đều được auto-save tức thì.
+
+### Chi tiết 9 Giai đoạn Tiêu Chuẩn (Toàn bộ dữ liệu hiển thị trên Web):
+Dưới đây là nội dung cực kỳ cụ thể của từng giai đoạn, liệt kê từng Task Core và Tool được gợi ý y hệt như những gì bạn thấy trên giao diện ứng dụng.
+
+#### 1. Literature Review & Ideation
+*   **Tasks Core:**
+    *   [ ] Khảo sát các bài báo gần đây (3-5 năm) trên các hội nghị hàng đầu (CVPR, NeurIPS, ICML, ACL, ...).
+    *   [ ] Xác định SOTA (State-of-the-Art) và baseline methods hiện hành.
+    *   [ ] Tìm ra "Gap" (khoảng trống nghiên cứu/hạn chế) của các phương pháp hiện tại.
+    *   [ ] Đề xuất ý tưởng (novelty) để giải quyết gap.
+*   **Tools khuyên dùng:** Google Scholar, Connected Papers, Zotero/Mendeley, Notion/Obsidian.
+
+#### 2. Problem Formulation & Hypothesis
+*   **Tasks Core:**
+    *   [ ] Định nghĩa bài toán một cách toán học/logic (Input, Output, Constraints).
+    *   [ ] Đặt ra các câu hỏi nghiên cứu cụ thể (Research Questions - RQs).
+    *   [ ] Phát biểu giả thuyết (Hypotheses) sẽ đạt được nếu áp dụng ý tưởng mới.
+*   **Tools khuyên dùng:** LaTeX (Overleaf), Mathpix, Excalidraw.
+
+#### 3. Methodology & System Design
+*   **Tasks Core:**
+    *   [ ] Thiết kế kiến trúc hệ thống, thuật toán, hoặc mạng neural chi tiết.
+    *   [ ] Quyết định thu thập/sử dụng Dataset nào cho training và evaluation.
+    *   [ ] Xác định các Evaluation Metrics (Accuracy, mAP, F1-score, Latency, ...).
+    *   [ ] Vẽ System Architecture Diagram chuẩn bị cho bài báo.
+*   **Tools khuyên dùng:** Draw.io, Lucidchart, Dataset Search.
+
+#### 4. Implementation / Prototyping
+*   **Tasks Core:**
+    *   [ ] Thiết lập môi trường dev (Docker, Conda, requirements.txt).
+    *   [ ] Code lại các Base/SOTA methods hoặc clone repo chuẩn bị so sánh.
+    *   [ ] Triển khai ý tưởng đề xuất (Proposed Method).
+    *   [ ] Viết Unit Tests cho dataloader và core modules.
+*   **Tools khuyên dùng:** PyTorch/TensorFlow, VS Code, GitHub/GitLab.
+
+#### 5. Evaluation & Experiments
+*   **Tasks Core:**
+    *   [ ] Hyperparameter Tuning.
+    *   [ ] Chạy thực nghiệm Quantitative (so sánh số liệu metric với baselines).
+    *   [ ] Chạy thực nghiệm Qualitative (trực quan hóa kết quả, visualize failure cases).
+    *   [ ] Ablation studies (chứng minh tính hiệu quả của từng module đề xuất).
+*   **Tools khuyên dùng:** Weights & Biases, Jupyter, Cloud GPUs.
+
+#### 6. Results Analysis
+*   **Tasks Core:**
+    *   [ ] Tổng hợp log, vẽ biểu đồ (Line charts, Bar charts, T-SNE).
+    *   [ ] Đánh giá xem giả thuyết đặt ra ban đầu có đúng không.
+    *   [ ] Phân tích sâu vào các trường hợp Failure Cases để hiểu rõ giới hạn của mô hình.
+    *   [ ] Lưu trữ kết quả để chuẩn bị writing.
+*   **Tools khuyên dùng:** Pandas, Matplotlib, Excel.
+
+#### 7. Writing & Dissemination
+*   **Tasks Core:**
+    *   [ ] Lên Outline bài báo, phân công người viết từng phần.
+    *   [ ] Viết Draft (Abstract, Intro, Related Work, Method, Experiments, Conclusion).
+    *   [ ] Review và chỉnh sửa chéo với co-authors/advisor.
+    *   [ ] Format bài báo theo chuẩn template hội nghị (IEEE/ACM/Springer).
+    *   [ ] Submit.
+*   **Tools khuyên dùng:** Overleaf, Grammarly, Illustrator.
+
+#### 8. Submission & Rebuttal
+*   **Tasks Core:**
+    *   [ ] Nộp bài báo lên hệ thống CMT/OpenReview.
+    *   [ ] Đọc reviews và thảo luận phương án trả lời.
+    *   [ ] Chạy thêm thực nghiệm bổ sung (nếu reviewer yêu cầu).
+    *   [ ] Viết Rebuttal/Author Feedback gửi lại reviewers.
+*   **Tools khuyên dùng:** OpenReview, CMT, Overleaf.
+
+#### 9. Camera-Ready & Presentation
+*   **Tasks Core:**
+    *   [ ] Chỉnh sửa bài báo theo comment của reviewers để nộp bản Final (Camera-ready).
+    *   [ ] Thiết kế Poster/Slides trình bày.
+    *   [ ] Luyện tập thuyết trình (Rehearsal).
+*   **Tools khuyên dùng:** PowerPoint/Keynote, Figma, Canva.
+
+---
+
+## 4. Tab 3: Progress Tracking (Bảng Kanban Trực Quan)
+Bảng Kanban giúp quản lý tiểu tiết các công việc hằng ngày (micro-management) ngoài các bước vĩ mô trong Pipeline:
+- **3 Cột trạng thái**: `To Do` (Cần làm), `In Progress` (Đang làm), `Done` (Đã xong).
+- **Khả năng Kéo thả (Drag & Drop)**: Người dùng có thể cầm một thẻ công việc và kéo sang cột khác để thay đổi trạng thái cực kỳ mượt mà.
+- **Thêm nhanh Task**: Khung nhập liệu ở trên cùng cho phép gõ nhanh task và bấm `Enter` để đưa luôn vào danh sách `To Do`.
+- **Hỗ trợ Hashtag**: Tính năng Premium cho phép khi gõ `#tag` vào tên công việc (VD: `#bug Update Dataloader`), hệ thống tự động bóc tách `#bug` thành một nhãn dán (Badge) màu sáng đẹp mắt.
+
+---
+
+## 5. Tab 4: Results (Khung Soạn Thảo Kết Quả - Markdown Editor)
+Dành cho việc tốc ký các phát hiện (findings) trong lúc chạy thực nghiệm.
+- **Split-Pane Editor**: Khung chia màn hình làm 2 (giống Obsidian hoặc Notion).
+  - *Bên trái*: Textarea nhập văn bản thô hỗ trợ Markdown định dạng (vd: In đậm, Header, List).
+  - *Bên phải*: Cửa sổ "Preview" (Xem trước) biến văn bản thành giao diện đẹp mắt ngay tức thì (Real-time render).
+- Lý tưởng để: Lưu log của WandB, copy paste bảng kết quả từ Terminal lúc 2h sáng, nháp nhanh các ý phân tích cho Ablation Study.
+
+---
+
+## 6. Tab 5: References (Quản Lý Tài Liệu Tham Khảo)
+Tương tự một "Mini Zotero" ngay trong Project của bạn.
+- **Form thêm mới thông minh**: Người dùng có thể lưu nhanh các thông tin: Tên bài, Tác giả, Năm xuất bản, Nguồn (Hội nghị/Tạp chí), và Link/DOI bài báo.
+- **Hệ thống Tags màu học thuật**: Cho phép phân loại bài báo lưu trữ vào 4 hạng mục:
+  - `Baseline`: Cổ điển, dùng để đem ra so sánh độ hiệu quả.
+  - `SOTA`: Đỉnh cao hiện tại mà ta phải vượt qua.
+  - `Dataset`: Paper liên quan việc cung cấp nguồn dữ liệu.
+  - `Theory`: Paper dạy hoặc chứng minh các khái niệm toán học liên quan.
+- *Visual Design*: Khi lưu, thông tin sẽ được cấu bằng thẻ Glassmorphism đẹp mắt, kèm Tag màu chuyên nghiệp và link bấm trực tiếp để đọc gốc bài báo trên web.
+
+---
+
+## Tóm tắt luồng dữ liệu & Thẩm mỹ:
+*   Mọi thông tin trên đều được trình duyệt lưu cục bộ (Local Storage). Tức là bạn tắt ứng dụng đi mở lại không bao giờ bị mất dữ liệu.
+*   Bạn có thể dùng nút **Export Backup** ở ngoài Dashboard để mang trọn vẹn mọi project qua một máy tính khác làm việc tiếp (Sử dụng nút **Import Data**).
+*   Giao diện thiết kế theo **Dark theme / Glassmorphism** giúp cho việc nhìn lâu lên màn hình code không bị nhức mắt cho người nghiên cứu.

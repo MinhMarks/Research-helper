@@ -1,0 +1,16 @@
+# Plan 5: Làm Kết Quả (Result) Thật Sự Hữu Ích
+
+Cải tiến từ Plan 4: Mục Kết Quả (Result tab) trong Research chưa đủ tính học thuật. Ta cần phá bỏ cấu trúc monolithic cũ.
+
+1. Thiết kế Giao diện Result Mới:
+Thay vì 1 ô Markdown béo ú, chia thành:
+- **Abstract (Tóm tắt)**: Ghi tóm lược dự án 1 đoạn.
+- **Methodologies & Setup**: Nêu cấu hình, source code tham khảo.
+- **Experiments & Metrics**: Khu vực tạo bảng số liệu (Table) cực nhanh, so sánh các model. Dùng MDX hoặc tích hợp Component dạng lưới (Grid/Spreadsheet nhỏ).
+- **Conclusion**: Cột mốc hoàn thành cuối và bài báo/hội nghị nhắm đến.
+- Lợi ích: Khi có 4 hộp phân chia này, Agent AI dễ dàng crawl dữ liệu ra và tổng hợp báo cáo. Nếu cứ thả một cục Markdown, AI sẽ bị fail khi tìm dữ liệu con.
+
+2. UI Cập nhật: 
+Tạo `ResultSection.jsx` dạng Accordion (Collapse) hoặc Dạng tab dọc. Tối ưu code render Markdown Split-pane để có thể edit từng section.
+
+-> Đánh giá Plan 5: Result đã "chuẩn nhà khoa học" hơn. Tiếp theo là Timeline Log Title và AI Agent. Xem Plan 6.

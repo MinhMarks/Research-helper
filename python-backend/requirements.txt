@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+langchain
+langgraph
+langchain-google-genai
+langchain-mongodb
+langchain-community
+networkx
+sentence-transformers
+faiss-cpu
+pymongo
+mcp
+pydantic
+python-dotenv
+langsmith

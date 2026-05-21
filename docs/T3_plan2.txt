@@ -1,0 +1,21 @@
+# Plan 2: Đi sâu vào Bảng Màu & Dark Mode (Tokens)
+
+Cải tiến từ Plan 1: Bảng màu cần một hệ thống Token quy chuẩn thay vì chỉ thay các mã hex lung tung.
+
+1. Bảng màu (Color Palette Overhaul):
+- Thay vì dùng Hex, ta sẽ dùng HSL để dễ bề điều chỉnh độ sáng (lightness) cho Dark/Light mode.
+- Light Mode:
+  - Background: Dùng màu nhạt hơi xanh (Ice) hoặc xám cực nhạt thay vì trắng tinh (chói mắt).
+  - Surface: Trắng thuần.
+  - Border: Xám nhạt tĩnh.
+- Dark Mode:
+  - Background: `#0f1115` hoặc `hsl(222, 47%, 11%)` (Màu xanh đen sâu thẳm của các app code hiện đại).
+  - Surface: `hsl(217, 33%, 17%)` (Sáng hơn nền 1 chút để tạo layout card).
+  - Border: `hsl(217, 33%, 25%)`.
+  - Text: Xám sáng `hsl(210, 40%, 98%)`, tránh dùng trắng tinh `#fff` gây lóa mắt.
+
+2. Cập nhật CSS Variables:
+- Ta sẽ quy hoạch lại `index.css`: `--color-bg`, `--color-surface`, `--color-text-main`, `--color-text-muted`, `--color-border`.
+- Tất cả các Component (Sidebar, Kanban, Pipeline, Settings) phải bắt buộc dùng các biến này thay vì hardcode giá trị.
+
+-> Đánh giá Plan 2: Đã chốt được phương án hệ thống màu chuẩn xác. Tuy nhiên, tính năng Drag & Drop của Pipeline vẫn chưa có thiết kế dữ liệu cụ thể. Khắc phục ở Plan 3.

@@ -1,0 +1,23 @@
+# Plan 1: Baseline Solutions cho 5 Yêu Cầu
+
+1. Fix Lỗi Dark Mode:
+- Phân tích: Có nhiều UI component vẫn đang trỏ tới màu trắng mặc định (#ffffff) thay vì dùng CSS Variables.
+- Giải pháp: Rà soát lại index.css, đổi toàn bộ các mã hex cứng thành var(--bg-primary), var(--bg-secondary).
+
+2. Nâng cấp Pipeline (Drag/Drop & Framework):
+- Phân tích: Pipeline hiện tại bị fix cứng.
+- Giải pháp: Cài thư viện @hello-pangea/dnd (hoặc dnd-kit) để kéo thả task. Tách state pipeline ra khỏi project, lưu thành 1 framework name riêng.
+
+3. Result Tab Thực tiễn hơn:
+- Phân tích: Split-pane markdown hiện tại chỉ là chỗ gõ text bình thường, không khác gì note.
+- Giải pháp: Chia Result thành các khối theo chuẩn Bài báo Khoa học: Abstract, Methodology, Experiments, Conclusion. Mỗi khối có text editor riêng.
+
+4. Timeline Log Title & AI Agent rút ra bài học:
+- Phân tích: Log hiện tại chỉ có datetime và content. Chức năng AI tóm tắt từng có RAG nhưng chưa có prompt rút ra bài học.
+- Giải pháp: Thêm trường `title` vào object Log. Bổ sung 1 tool `summarize_lessons_learned` cho Chatbot.
+
+5. Tối ưu Bảng màu (Light/Dark):
+- Phân tích: Bảng màu hiện tại hơi gắt và chưa đồng bộ sắc thái.
+- Giải pháp: Đặt lại hệ thống màu (CSS variables) theo chuẩn HSL, lấy cảm hứng từ Tailwind (vd: Slate cho Dark mode, Zinc cho Light mode).
+
+-> Đánh giá Plan 1: Còn rất sơ khai, mới chỉ nêu hướng đi. Cần đi sâu vào kỹ thuật ở Plan 2.

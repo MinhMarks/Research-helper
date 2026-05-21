@@ -1,0 +1,21 @@
+Tôi muốn ứng tuyển vào vị trí AI engineering này, hiện tại tôi muốn thử thực hành (RAG, GraphRAG, MCP, A2A, …) qua việc phát triển tools, và tìm hiểu sâu thêm về những kiến trúc này. Hãy tạo 1 bản plan chi tiết để xem xét. Tôi muốn trong quá trình thực hiện tất cả docs đều phải được ghi lại để tôi vừa học vừa thực hành. 
+
+
+"Who are we looking for?
+Must-have:
+
+Pursuing or recently completed/graduated with a Bachelor's degree in Computer Science, Data Science, Artificial Intelligence, or a related field.
+Curious, open to feedback, and eager to learn complex domains (payments, accounts, risk).
+Disciplined and detail-oriented, keeping the bigger-picture system in mind.
+Clear communicator; collaborative and respectful teammate. Have good English communication skills.
+Passionate about AI and emerging technologies (RAG, GraphRAG, MCP, A2A, …), and fundamental knowledge of programming, software design, Machine Learning, Deep Learning, Language Models (LM), and Large Language Models (LLM), and eager to apply knowledge in real-world visual-linguistic and/or agentic applications.
+Experienced with product development and engineering, whether through coursework, personal projects, or internships.
+Proficiency in Python and familiarity with libraries like TensorFlow, PyTorch, Scikit-Learn, and/or Langchain / Langgraph.
+A creative problem-solver, driven to find innovative solutions through AI.
+Ability to work independently with minimal supervision.
+If you’re looking for a purposeful role where your work will have a meaningful impact, this is the internship for you. Join us in shaping the future of AI in banking.
+"
+
+================= 
+
+Tôi muốn bạn nghiên cứu luân phiên đề xuất tầm 10 phiên bảng. Kiểu bạn sẽ tạo ra một bảng kế hoạch và giải phát plan1.txt cho 5 yêu cầu trên của tôi, sau đó tạo thêm plan2.txt là bảng cải tiến nghiên cứu tốt hơn của plan1.txt và cứ làm vậy tới plan10txt. Sau đó mới bắt đầu làm, tôi nghĩ thế các chức năng sẽ được thực nghiên tốt hơn. 

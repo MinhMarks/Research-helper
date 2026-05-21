@@ -1,0 +1,18 @@
+# Plan 9: UX/UI Polish & Edge Cases (Corner Cases)
+
+Cải tiến từ Plan 8: Khi đưa dnd-kit và màu mới vào, sẽ có những vấn đề giao diện nảy sinh.
+
+1. Pipeline Kéo thả:
+- Khi kéo 1 subtask, có thả qua lại giữa các "Steps lớn" (Container) được không?
+  - Đáp: Nên chặn! Subtask của "Literature Review" không nên bay bừa bãi vào "Writing Paper". Ta làm local drag-drop trong nội bộ 1 step lớn.
+- Tool Tips: Tool mới thêm vào (Vd "Notion" hoặc "Kaggles") sẽ có Input nhỏ.
+
+2. Result Markdown Editor:
+- MDX Editor hoặc Split-pane bị nhân 4 (do có 4 section). 
+- Rendering 4 editor cùng lúc sẽ làm lag React.
+- Giải pháp lazy-load: Chỉ render TextArea Editor khi click nút "Edit" trên khu vực đó. Còn không chỉ render Markdown view tĩnh.
+
+3. Toast & Micro-interactions:
+- Khi kéo thả xong, tự auto lưu (Auto-save) và popup nhẹ dưới góc "Pipeline layout saved".
+
+-> Đánh giá Plan 9: Mọi góc cạnh đã được mài giũa. Sẵn sàng tới bản thiết kế cuối cùng là Plan 10.

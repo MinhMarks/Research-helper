@@ -1,0 +1,35 @@
+# Database Optimization for AI (RAG) - Iterations 2 & 3
+
+## Lịch sử:
+- **Iteration 1**: Đề xuất dùng ChromaDB + Google Gemini Embeddings API. Điểm yếu: ChromaDB nặng, cần native C++ bindings, API nhúng phải phụ thuộc mạng và tính phí.
+
+---
+
+## Đề xuất Iteration 2: Local Embeddings với HuggingFace
+Khắc phục nhược điểm phụ thuộc API của Google ở bản V1.
+
+### 1. Mô hình Nhúng Cục bộ (Local Embeddings):
+Sử dụng thư viện **`@xenova/transformers`** (chạy ngay trong Node.js/Trình duyệt).
+- **Mô hình**: `Xenova/all-MiniLM-L6-v2` (Siêu nhẹ, chỉ ~22MB).
+- **Lý do**: Tự động tải mô hình về Local một lần duy nhất. Biến chuỗi văn bản thành Vector offline 100%. Không giới hạn API, không độ trễ mạng, dữ liệu nghiên cứu không bao giờ rời khỏi máy tính cục bộ.
+
+### 2. Database Vẫn là ChromaDB:
+- **Lý do**: Lưu trữ file SQLite bền vững, dễ export.
+- **Vấn đề tồn đọng**: Nếu tải `chromadb` npm package trên Windows đôi khi bị lỗi `node-gyp` cực kỳ khó giải quyết cho dự án cá nhân nhỏ gọn.
+
+---
+
+## Đề xuất Iteration 3: Kiến trúc RAG Thuần Javascript (Pure JS)
+Mục tiêu: Đập bỏ luôn ChromaDB để ứng dụng 100% "Plug and Play" (Tải về là chạy, không cần config C++ build tools).
+
+### 1. Vector Database Thuần JS:
+Sử dụng **`hnswlib-node`** hoặc tự xây dựng **In-memory Cosine Similarity Array** kết hợp **`lokijs`** hoặc lưu `.json` cơ bản.
+- Do dữ liệu cá nhân hiếm khi vượt quá hàng trăm nghìn dòng Log, một thư viện nhẹ như `vector-db` thuần JS hoặc mảng bộ nhớ (ghi đè xuống disk bằng JSON) quét tính tương đồng Cosine (Cosine Similarity) bằng công thức Toán học sẽ chạy dưới 50 mili-giây. Không cần ChromaDB đồ sộ.
+
+### 2. Quy trình RAG Mới:
+1. **Lưu trữ**: Gọi `@xenova/transformers` tạo Vector, lưu đính kèm vào Object Log trong file `data/logs_vectors.json`. Gồm: `{ id, content, projectId, vector: [0.1, 0.45, ...] }`
+2. **Bộ nhớ tạm (RAM)**: Khi Server Node.js boot lên, mảng Vector này được load lên RAM.
+3. **Tìm kiếm (Tool: `semantic_search`)**: ChatGPT nhận được lệnh "Tóm tắt dự án NFST-OC", Agent sẽ thay vì lấy TẤT CẢ logs, nó gọi `semantic_search('Project mục tiêu và thành tựu NFST-OC')`. Tool sẽ sinh Vector cho string này -> Chạy vòng lặp tính Dot Product/Cosine với toàn bộ RAM Vectors -> Lấy Top 5 đoạn liên quan nhất -> Cuối cùng chỉ ném 5 đoạn này (~1000 chữ) lên Gemini.
+
+---
+**Hành động tiếp theo**: Phân tích xem có nên tối ưu bước sinh Vector lên trực tiếp giao diện Frontend React (Web Worker) hay vẫn để Node.js Backend gánh (Iteration 4).

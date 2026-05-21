@@ -1,0 +1,19 @@
+# Plan 7: AI Agent Rút Ra Bài Học (Lessons Learned)
+
+Cải tiến từ Plan 6: Hệ thống RAG (search_knowledge_base) đã hoạt động ở T3, nhưng thiếu 1 prompt đặc chế để "tự suy ngẫm" (self-reflection).
+
+1. Tool mới `extract_lessons_learned`:
+- Tool này được tạo trong chuỗi `TOOLS` (`tools.js`). 
+- Input: `projectId` (tùy chọn) hoặc thời gian (Vd: "Tuần này").
+- Logic:
+  - Agent chui vào `logs.json`, lôi CÁC LOGS (CÓ TIÊU ĐỀ BỞI PLAN 6).
+  - Nó tiến hành duyệt qua các dòng log. So sánh từ khoá như "Lỗi", "Fix", "Error", "Mất thời gian hì hục", để nhận diện "Đây là sai lầm". Nhận diện "Thành công", "Đạt SOTA" => "Đây là Best Practice".
+  - Output trả về là 1 Document dạng:
+     - 🚀 Best Practices đúc kết.
+     - ⚠️ Những rãnh nước đã đạp phải (Pitfalls).
+     - 💡 Gợi ý tư duy cho Project tiếp theo.
+
+2. System Prompt Cập nhật:
+Ta tiêm thêm hướng dẫn vào Gemini: "Khi user yêu cầu bài học (lessons learned), luôn gọi tool array để đọc logs và tóm lược theo góc nhìn chuyên gia Mentor." 
+
+-> Đánh giá Plan 7: Một bước đột phá trong Assistant Tools. Nhưng cần suy nghĩ việc làm sao nhét tất cả các nâng cấp (từ Plan 2 đến 7) mà không sập Database hiện tại của tool. Khắc phục Plan 8.
